@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T01:22:09",
-  "description": "Test build, not a release. For stable builds use the main branch.\n\n- Inline images: tall images now fill the width (no fixed height cap); use \"Limit inline media height\" to keep them short.\n- Inline images: text after an image always starts on a new line.\n- Very tall images are drawn in strips and decoded within a memory budget.\n",
-  "download_url": "https://raw.githubusercontent.com/MojiRS/morphe-rif-patches/test-builds/patches-1.11.0-dev13.mpp",
+  "created_at": "2026-12-10T01:59:58",
+  "description": "Test build, not a release. For stable builds use the main branch.\n\n- Inline images: \"Max height (% of screen)\" now goes up to 300%.\n",
+  "download_url": "https://raw.githubusercontent.com/MojiRS/morphe-rif-patches/test-builds/patches-1.11.0-dev14.mpp",
   "public_key": "WdMhrpPUFiLcKzKttCmc0ecGsrf2YvabgV/CqgYp1Z8=",
-  "version": "1.11.0-dev13"
+  "version": "1.11.0-dev14"
 }
