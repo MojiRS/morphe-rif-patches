@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T04:30:00",
-  "description": "Test build, not a release. For stable builds use the main branch.\n\nRelease candidate for 1.10.2 (fixes only).\n- Inline tables: long words no longer break at odd points.\n- Inline images: no more scroll lag in image-heavy threads; tall images show at full height and fill the width (cap them with Limit inline media height, now up to 300%); a line break follows inline media.\n- No stray \"\ufffc\" character at the start of some comments.\n- Markdown links with parentheses in the URL (e.g. Wikipedia) keep their closing \")\".\n",
-  "download_url": "https://raw.githubusercontent.com/MojiRS/morphe-rif-patches/test-builds/patches-1.10.2-rc1.mpp",
+  "created_at": "2026-12-22T19:17:24",
+  "description": "Test build, not a release. For stable builds use the main branch.\n\n- Reuse subreddit details: mod tools no longer go missing after switching accounts, and removed subreddits come back when you visit them.\n- Galleries cut short by a slow connection load fully when you reopen or refresh them.\n- With Patcheddit's Inline media, the long press setting now says it's for tables.\n",
+  "download_url": "https://raw.githubusercontent.com/MojiRS/morphe-rif-patches/test-builds/patches-1.11.0-dev22.mpp",
   "public_key": "WdMhrpPUFiLcKzKttCmc0ecGsrf2YvabgV/CqgYp1Z8=",
-  "version": "1.10.2-rc1"
+  "version": "1.11.0-dev22"
 }
