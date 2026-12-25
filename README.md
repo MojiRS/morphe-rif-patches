@@ -11,6 +11,7 @@ This is a port of my rif patches for ReVanced, which are available [here](https:
 | Patch                             | Description                                                                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | **Inline comment images**         | Shows tables in comments and text posts inline. Patcheddit covers other types of inline media.                                   |
+| **Fix Reddit galleries**          | Fixes Reddit galleries failing to open since Reddit blocked /api/info for rif (Oct 2026). rif loads the post from /comments instead. |
 | **Repair broken gallery images**  | Shows galleries that still fail to load because some of their images can't be found (e.g. deleted), by leaving those images out. |
 | **Keep reply box above keyboard** | Keeps the reply box unobscured above the keyboard.                                                                               |
 | **Hide blocked mod comments**     | Adds a setting to hide mod comments from blocked users (off by default).                                                         |

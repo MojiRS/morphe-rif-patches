@@ -35,6 +35,14 @@ Settings, in order: *Inline images*, *Hide bare image links*, *Inline album navi
 
 How it works: images are fetched and embedded on rif's background thread, when it renders a comment or post body (before it's shown). A hook after each body `setText` then starts GIFs and adds video overlays on the main thread.
 
+## Fix Reddit galleries
+
+Fixes Reddit galleries failing to open since Reddit blocked `/api/info` for rif (Oct 2026): rif loads a gallery's post through `/api/info?id=t3_...`, which Reddit now answers with 403 "Blocked", so the gallery never loads. The post is loaded from `/comments` instead, which still works. "Repair broken gallery images" then handles images Reddit marks as failed in that reply, as before.
+
+No settings.
+
+How it works: a hook in OkHttp's `Request.Builder.url(String)` rewrites a single-post `/api/info?id=t3_X` request to `/comments/X.json?limit=1` (keeping `raw_json=1`), a hook in `Request.Builder.build()` sends rewritten requests as GET without rif's form body, and hooks in rif's request task remember the response URL and convert the `/comments` reply (an array of listings) back into the single Listing `/api/info` returned, so rif's parsers see the shape they expect. Requests that can't be mapped (several ids, a `url=` lookup) are left alone. Ported from [notBrian2/revanced-rif-fixes](https://github.com/notBrian2/revanced-rif-fixes) ("Fix Reddit galleries", GPL-3.0).
+
 ## Repair broken gallery images
 
 Shows the images of Reddit galleries that fail to load with "Error loading gallery" because Reddit marks some of their images as failed.
