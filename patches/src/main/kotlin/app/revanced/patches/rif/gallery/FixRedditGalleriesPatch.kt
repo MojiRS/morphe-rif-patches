@@ -153,13 +153,23 @@ private val galleryResponsesPatch = bytecodePatch {
             .singleOrNull()
             ?: throw PatchException("${symbols.task}: expected one Uri field")
         requireScratchRegister(run)
+        // p0 can be v16 or higher (17+ registers), which iget-object/iput-object cannot
+        // address (4-bit registers); smali then drops those lines and the result crashes
+        // with VerifyError. Copy `this` into a low local first (v1, like v0 an
+        // uninitialized local at method entry, so clobbering it is safe) and address that.
+        val implementation = run.implementation
+            ?: throw PatchException("${symbols.task}->G has no implementation")
+        if (implementation.registerCount - 1 < 2) {
+            throw PatchException("${symbols.task}->G: need v0 and v1 as scratch locals")
+        }
         run.addInstructions(
             0,
             """
-                iget-object v0, p0, ${symbols.task}->${uriField.name}:Landroid/net/Uri;
+                move-object/from16 v1, p0
+                iget-object v0, v1, ${symbols.task}->${uriField.name}:Landroid/net/Uri;
                 invoke-static { v0 }, $EXTENSION->uri(Landroid/net/Uri;)Landroid/net/Uri;
                 move-result-object v0
-                iput-object v0, p0, ${symbols.task}->${uriField.name}:Landroid/net/Uri;
+                iput-object v0, v1, ${symbols.task}->${uriField.name}:Landroid/net/Uri;
             """,
         )
 
