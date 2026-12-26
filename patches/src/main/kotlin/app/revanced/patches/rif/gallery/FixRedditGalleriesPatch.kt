@@ -13,6 +13,7 @@ import app.revanced.patches.rif.ads.platinumAdSlotFixPatch
 import app.revanced.patches.rif.shared.RIF_COMPATIBILITY
 import app.revanced.patches.rif.shared.classes
 import app.revanced.patches.rif.shared.proxy
+import app.revanced.patches.rif.shared.requireScratchRegister
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -140,6 +141,44 @@ private val galleryResponsesPatch = bytecodePatch {
     execute {
         val symbols = requestSymbols()
         val run = method(symbols.task, "G", emptyList(), "Ljava/lang/Object;")
+
+        // Rewrite the task's request URI before anything builds a request from it. This is
+        // the hook that fires with Patcheddit applied: Patcheddit relocates rif's OkHttp
+        // references to its shaded OkHttp, so the stock Request.Builder.url hook in the
+        // public patch never sees rif requests (verified in a patched APK: G() calls
+        // app.morphe...okhttp3.Request$Builder.url/build, not Lokhttp3/c0$a;->x/b).
+        // The task's only Uri field holds the request URI (free Lh3/c;->k).
+        val uriField = classes.first { it.type == symbols.task }.fields
+            .filter { it.type == "Landroid/net/Uri;" }
+            .singleOrNull()
+            ?: throw PatchException("${symbols.task}: expected one Uri field")
+        requireScratchRegister(run)
+        run.addInstructions(
+            0,
+            """
+                iget-object v0, p0, ${symbols.task}->${uriField.name}:Landroid/net/Uri;
+                invoke-static { v0 }, $EXTENSION->uri(Landroid/net/Uri;)Landroid/net/Uri;
+                move-result-object v0
+                iput-object v0, p0, ${symbols.task}->${uriField.name}:Landroid/net/Uri;
+            """,
+        )
+
+        // Switch rewritten requests to GET right before build() (reflective in the
+        // extension: the Builder may be stock or Patcheddit's shaded one by then).
+        // The build() reference is stock at patch time; accept the shaded form too.
+        val build = run.indexOfOnly("Request.Builder.build() call") {
+            it.opcode == Opcode.INVOKE_VIRTUAL &&
+                (it.references("Lokhttp3/c0\$a;->b()Lokhttp3/c0;") ||
+                    it.references(
+                        "Lapp/morphe/extension/shared/http/libraries/okhttp3/Request\$Builder;" +
+                            "->build()Lapp/morphe/extension/shared/http/libraries/okhttp3/Request;",
+                    ))
+        }
+        val builderRegister = (run.instructions.elementAt(build) as FiveRegisterInstruction).registerC
+        run.addInstructions(
+            build,
+            "invoke-static { v$builderRegister }, $EXTENSION->maybeForceGet(Ljava/lang/Object;)V",
+        )
 
         // Once the status code is stored (iput into the task's n), the register read just
         // before holds the okhttp3 Response: remember its URL.
