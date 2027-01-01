@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T17:03:19",
-  "description": "**Requires Patcheddit 2.6.0.**\n\n### Fixes\n- **Inline comment images**: inline tables no longer break long words at odd points.\n- **Inline comment images** (without Patcheddit's Inline media): improved performance of image-heavy threads; tall images fill the width at full height (cap them with \"Limit inline media height\", now up to 300%), and text after an image starts on a new line.",
-  "download_url": "https://github.com/MojiRS/morphe-rif-patches/releases/download/v1.10.2/patches-1.10.2.mpp",
+  "created_at": "2027-01-01T04:57:35",
+  "description": "**Release candidate: please report problems before 1.11.0.**\n\n**Requires Patcheddit 2.6.0 or newer.**\n\n### New\n- **Inline comment images**: Reddit polls show in posts, with results after voting or the poll finishes. Voting opens your browser, since it isn't possible to vote within rif.\n- **Inline comment images**: wide tables scroll sideways instead of shrinking to fit.\n- **Subreddit description fallback**: subreddits without an old Reddit sidebar show their new Reddit description and rules.\n- **Reduce API calls**: various optimizations to reduce the number of Reddit API requests, with minimal impact on functionality. Each change is toggleable in the settings.\n- **Video download date**: saved videos get the download time as their date, so gallery apps list them as newest. [revanced-rif-patches #10](https://github.com/MojiRS/revanced-rif-patches/issues/10)\n\n### Fixes\n- **Fix broken markdown links** is back in this bundle: links with parentheses in the URL keep their closing \")\", stray \"￼\" characters are hidden, and tables with such links show inline.\n- **Inline comment images**: tables in lists keep their indent.\n- **Reddit image hosting**: if an image in a post's text fails to upload, sending again no longer uploads the main file again.\n\n### Adding this bundle\nTo try this release candidate, add `https://raw.githubusercontent.com/MojiRS/morphe-rif-patches/dev/patches-bundle.json` as a Source URL in Morphe Manager. The normal source stays on 1.10.2 until 1.11.0.",
+  "download_url": "https://github.com/MojiRS/morphe-rif-patches/releases/download/v1.11.0-rc2/patches-1.11.0-rc2.mpp",
   "public_key": "WdMhrpPUFiLcKzKttCmc0ecGsrf2YvabgV/CqgYp1Z8=",
-  "version": "1.10.2"
+  "version": "1.11.0-rc2"
 }

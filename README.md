@@ -10,13 +10,17 @@ This is a port of my rif patches for ReVanced, which are available [here](https:
 
 | Patch                             | Description                                                                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Inline comment images**         | Shows tables in comments and text posts inline. Patcheddit covers other types of inline media.                                   |
+| **Inline comment images**         | Shows tables and polls in comments and text posts inline. Patcheddit covers other types of inline media.                         |
 | **Repair broken gallery images**  | Shows galleries that still fail to load because some of their images can't be found (e.g. deleted), by leaving those images out. |
 | **Keep reply box above keyboard** | Keeps the reply box unobscured above the keyboard.                                                                               |
+| **Fix broken markdown links**     | Repairs markdown links Reddit renders wrongly, like `[name](u/name)` and links with parentheses, and hides stray placeholder characters. *Doesn't conflict with Patcheddit's patch of the same name.* |
 | **Hide blocked mod comments**     | Adds a setting to hide mod comments from blocked users (off by default).                                                         |
 | **Reddit image hosting**          | Allows uploading media in posts and comments directly to Reddit for hosting. Replaces rif's broken imgur hosting.                |
 | **Fix random subreddit**          | Adds an optional randnsfw row to the sidebar (off by default). Patcheddit fixes r/random and r/randnsfw.                         |
 | **Explain processing videos**     | Says when a Reddit video is still processing instead of showing an error.                                                        |
+| **Subreddit description fallback** | Shows the new Reddit description and rules in a subreddit's info when it has no old Reddit sidebar.                             |
+| **Video download date**           | Saved videos get the download time as their date in gallery apps.                                                                |
+| **Reduce API calls**              | Various optimizations to reduce the number of Reddit API requests, with minimal impact on functionality.                         |
 
 For details on how each patch works and its settings, see [PATCHES.md](https://github.com/MojiRS/morphe-rif-patches/blob/main/PATCHES.md).
 

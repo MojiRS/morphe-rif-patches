@@ -168,12 +168,11 @@ internal fun ResourcePatchContext.hideInlineMediaSettingsForPatcheddit() {
         val polls = kept.any { it is Element && it.getAttribute("android:key") == "INLINE_POLLS_HIDE_URL" }
         val title = if (polls) "Inline media" else "Tables"
         category.setAttribute("app:title", title)
-        if (!polls) {
-            // Only tables are ours here, so "media" would suggest it also covers Patcheddit's images/videos.
-            kept.filterIsInstance<Element>()
-                .firstOrNull { it.getAttribute("android:key") == "INLINE_IMAGES_LONG_PRESS_SELECT" }
-                ?.setAttribute("app:title", "Long press table to select comment")
-        }
+        // Long press works on tables only here (not on poll blocks either), so "media" would suggest it also covers
+        // Patcheddit's images and videos.
+        kept.filterIsInstance<Element>()
+            .firstOrNull { it.getAttribute("android:key") == "INLINE_IMAGES_LONG_PRESS_SELECT" }
+            ?.setAttribute("app:title", "Long press table to select comment")
         val root = category.parentNode
         root.removeChild(category)
         val siblings = root.childNodes
